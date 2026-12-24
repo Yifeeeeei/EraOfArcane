@@ -35,5 +35,6 @@ dialog img { display: block; width: 100%; height: auto; }
   .home-title p { gap: 16px; font-size: 11px; }
   .home-menu { bottom: 40px; width: min(400px, calc(100% - 64px)); max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .menu-link, .tools-menu summary { min-width: 0; width: 100%; padding: 11px 8px; font-size: 14px; }
-  .tools-links { left: 0; transform: none; }
+  .tools-links { left: auto; right: 0; transform: none; max-height: 55svh; overflow-y: auto; }
+  .no-script { flex-wrap: wrap; gap: 8px 16px; }
 }
