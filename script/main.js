@@ -29,9 +29,10 @@ for (const entry of configs) {
         details.append(summary, links);
         menu.append(details);
     } else {
-        const element = entry.href ? makeLink(entry) : document.createElement("button");
+        const element = entry.href ? makeLink(entry) : document.createElement(entry.action === "play" ? "a" : "button");
         element.className = "menu-link";
         element.textContent = entry.name;
+        if (entry.action === "play") bindGameLink(element);
         if (entry.action === "community") {
             element.type = "button";
             element.setAttribute("aria-haspopup", "dialog");
