@@ -12,14 +12,14 @@ def build():
     pandoc = shutil.which('pandoc')
     if not pandoc:
         raise SystemExit('请先安装 pandoc，再运行 sh genmd.sh')
-    stories = {s['id']: s for s in json.loads((ROOT / 'world/catalog.json').read_text())['stories']}
+    stories = {s['id']: s for s in json.loads((ROOT / 'world/catalog.json').read_text(encoding='utf-8'))['stories']}
     output = ROOT / 'htmls'
     output.mkdir(exist_ok=True)
     sources = sorted((ROOT / 'mds').glob('*.md'))
     for source in sources:
         story = stories.get(source.stem)
         document = json.loads(subprocess.run(
-            [pandoc, str(source), '--to=json'], check=True, capture_output=True, text=True
+            [pandoc, str(source), '--to=json'], check=True, capture_output=True, encoding='utf-8'
         ).stdout)
         # Ask Pandoc to render the first heading as plain text, including inline markup.
         heading = next((b for b in document['blocks'] if b['t'] == 'Header'), None)
@@ -27,7 +27,7 @@ def build():
         if heading:
             title_doc = dict(document, meta={}, blocks=[{'t': 'Plain', 'c': heading['c'][2]}])
             title = subprocess.run([pandoc, '--from=json', '--to=plain', '--wrap=none'],
-                                   input=json.dumps(title_doc), check=True, capture_output=True, text=True).stdout.strip()
+                                   input=json.dumps(title_doc), check=True, capture_output=True, encoding='utf-8').stdout.strip()
         title = {'rules': '游戏规则', 'Keywords': '关键词一览'}.get(source.stem, story['title'] if story else title)
         metadata = {
             'pagetitle': title,
@@ -35,6 +35,9 @@ def build():
             'back-url': '../world/#stories' if story else '../',
             'back-label': '返回故事长廊' if story else '返回主页',
         }
+        if source.stem in ('rules', 'Keywords'):
+            metadata['rules-reader'] = 'true'
+            metadata['search-label'] = '关键词' if source.stem == 'Keywords' else '规则'
         if story:
             metadata['story-nav'] = 'true'
         if story and story.get('art'):

@@ -1,0 +1,97 @@
+.rule-finder {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #101617fa;
+  border-bottom: 1px solid var(--line);
+}
+.rule-finder form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 754px;
+  padding: 10px 20px;
+  margin: auto;
+}
+.rule-finder label { letter-spacing: .13em; color: var(--gold); margin-right: 10px; }
+.rule-finder input, .rule-finder button {
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  height: 40px;
+  border-radius: 0;
+}
+.rule-finder input { flex: 1; min-width: 0; padding: 0 12px; }
+.rule-finder input::placeholder { color: var(--muted); }
+.rule-finder input::-webkit-search-cancel-button { display: none; }
+.rule-finder output { min-width: 5em; font: 14px system-ui, sans-serif; text-align: center; color: var(--bright); }
+.rule-finder button { width: 40px; padding: 0; color: var(--bright); cursor: pointer; font: 20px system-ui,sans-serif; }
+.rule-finder button:disabled { opacity: .45; cursor: default; }
+.rule-finder :focus-visible, .rule-finder button:hover:enabled { outline: 1px solid var(--gold); }
+.reader-sidebar { top: 80px; }
+.reader-sidebar #TOC { max-height: calc(100dvh - 214px); }
+#TOC > ul > li > ul { padding: 0; margin: 0; border: 0; }
+#TOC > ul > li > ul > li > a { color: var(--text); }
+.prose mark { background: #644e29; color: #fff2cd; }
+.prose mark.current { color: #171107; background: #ffd374; box-shadow: 0 0 0 2px #ffd374; }
+.prose h2 { color: var(--bright); border-top: 1px solid var(--line); padding-top: 1em; }
+.prose h2:first-of-type { margin-top: 1em; border: none; padding-top: 0; }
+.prose p:has(> span:empty:only-child) { margin: 0; }
+.prose span[id]:empty { display: inline-block; }
+.prose li::marker { color: var(--gold); }
+.prose .term { font-weight: 700; color: var(--bright); }
+.prose p:has(> .term) { border-bottom: 1px solid #c9ab7024; padding: .85em 0; margin: 0; }
+.prose p:has(> .term:target) { background: var(--soft); }
+.prose .duel a { display: block; position: relative; margin-bottom: 10px; }
+.prose .duel img { margin: 0; }
+.duel span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(18px, 3vw, 30px);
+  aspect-ratio: 1;
+  background: #f3d899;
+  color: #231808;
+  border: 1px solid #3c301b;
+  box-shadow: 0 1px 6px #000c;
+  border-radius: 50%;
+  font: bold clamp(12px, 1.6vw, 17px) Georgia,serif;
+}
+.prose :is(.examples,.elements,.maps) { display: flex; gap: 14px; justify-content: space-evenly; margin: 1.5em 0; }
+.prose :is(.examples,.maps) figure { flex: 1; min-width: 0; margin: 0; }
+.prose .examples img { width: 100%; margin: 0 0 12px; }
+.prose .elements p { margin: 0; font-size: 14px; text-align: center; }
+.prose .elements img { width: 42px; margin: 0 auto 6px; border: 0; }
+.maps figure { max-width: 168px; }
+.cells { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; margin-bottom: 10px; }
+.cells span { display: grid; place-items: center; aspect-ratio: 1; background: #121b1c; line-height: 1; border: 1px solid var(--line); }
+.cells .hit { background: #254339; border-color: #628d78; color: #ceecd8; }
+.cells .origin { color: #ffe1a5; background: #5f4121; border-color: var(--gold); }
+.clash { margin-bottom: 1.3em; border-block: 1px solid var(--line); }
+.prose .clash p { display: flex; justify-content: space-between; padding: 8px 14px; margin: 0; background: var(--soft); }
+.prose .clash p + p { background: #274b443b; }
+.clash b { color: var(--bright); }
+.prose th:first-child, .prose td:first-child { white-space: nowrap; }
+@media (max-width: 760px) {
+  .rule-finder form { padding: 8px; gap: 4px; }
+  .rule-finder label { display: none; }
+  .rule-finder output { font-size: 12px; min-width: 4.4em; }
+  .rule-finder input { padding: 0 6px; }
+  .rule-finder button { width: 36px; }
+  .prose .elements { gap: 6px; flex-wrap: wrap; }
+  .prose .elements img { width: 30px; }
+  .prose .maps { flex-wrap: wrap; gap: 10px; }
+  .maps figure { flex-basis: 27%; }
+  .maps:has(figure:nth-child(4)) figure { flex-basis: 42%; }
+  .prose .examples { gap: 8px; }
+  .prose figcaption { line-height: 1.6; }
+  .prose .clash p { padding-inline: 6px; font-size: 14px; }
+}
+@media print {
+  .rule-finder { display: none; }
+  .prose mark, .prose mark.current { color: inherit; background: transparent; box-shadow: none; }
+  .maps, .examples, .duel { break-inside: avoid; }
+}

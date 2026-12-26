@@ -8,6 +8,10 @@
   <title>$pagetitle$ · 奥术纪元</title>
   <link rel="icon" href="../favicon.ico" />
   <link rel="stylesheet" href="styles/gothic.css" />
+$if(rules-reader)$
+  <link rel="stylesheet" href="styles/rules.css" />
+  <script defer src="../script/rules-search.js"></script>
+$endif$
 </head>
 <body>
   <a class="skip" href="#content">跳至正文</a>
@@ -30,6 +34,18 @@ $if(story-nav)$
   </nav>
 $else$
   <nav class="reader-nav" aria-label="阅读导航"><a href="rules.html">游戏规则</a><a href="Keywords.html">关键词一览</a></nav>
+$endif$
+$if(rules-reader)$
+  <div class="rule-finder" hidden>
+    <form role="search" aria-label="搜索$search-label$">
+      <label for="rule-query">查找$search-label$</label>
+      <input id="rule-query" type="search" autocomplete="off" placeholder="搜索$search-label$，如护盾、透支" aria-label="搜索$search-label$" enterkeyhint="search" />
+      <output for="rule-query" aria-live="polite" aria-atomic="true"></output>
+      <button type="button" data-step="-1" aria-label="上一处" title="上一处（Shift + Enter）" disabled>↑</button>
+      <button type="submit" aria-label="下一处" title="下一处（Enter）" disabled>↓</button>
+      <button type="reset" aria-label="清空搜索" title="清空（Esc）" disabled>×</button>
+    </form>
+  </div>
 $endif$
   <div class="reader-layout">
 $if(toc)$

@@ -8,6 +8,8 @@
   <title>游戏规则 · 奥术纪元</title>
   <link rel="icon" href="../favicon.ico" />
   <link rel="stylesheet" href="styles/gothic.css" />
+  <link rel="stylesheet" href="styles/rules.css" />
+  <script defer src="../script/rules-search.js"></script>
 </head>
 <body>
   <a class="skip" href="#content">跳至正文</a>
@@ -17,180 +19,394 @@
     <a href="../" class="home-link">返回主页 ↗</a>
   </header>
   <nav class="reader-nav" aria-label="阅读导航"><a href="rules.html">游戏规则</a><a href="Keywords.html">关键词一览</a></nav>
+  <div class="rule-finder" hidden>
+    <form role="search" aria-label="搜索规则">
+      <label for="rule-query">查找规则</label>
+      <input id="rule-query" type="search" autocomplete="off" placeholder="搜索规则，如护盾、透支" aria-label="搜索规则" enterkeyhint="search" />
+      <output for="rule-query" aria-live="polite" aria-atomic="true"></output>
+      <button type="button" data-step="-1" aria-label="上一处" title="上一处（Shift + Enter）" disabled>↑</button>
+      <button type="submit" aria-label="下一处" title="下一处（Enter）" disabled>↓</button>
+      <button type="reset" aria-label="清空搜索" title="清空（Esc）" disabled>×</button>
+    </form>
+  </div>
   <div class="reader-layout">
     <aside class="reader-sidebar">
       <details open>
         <summary>本篇目录</summary>
         <nav id="TOC" role="doc-toc" aria-label="本篇目录"><ul>
-<li><a href="#游戏背景" id="toc-游戏背景">游戏背景</a></li>
-<li><a href="#基本规则" id="toc-基本规则">基本规则</a>
+<li><a href="#游戏背景" id="toc-游戏背景">奥术纪元 · 对战规则</a>
 <ul>
-<li><a href="#场地与卡组构成" id="toc-场地与卡组构成">场地与卡组构成</a></li>
-<li><a href="#卡牌信息" id="toc-卡牌信息">卡牌信息</a></li>
-<li><a href="#卡牌构成" id="toc-卡牌构成">卡牌构成</a></li>
-<li><a href="#回合与费用" id="toc-回合与费用">回合与费用</a></li>
+<li><a href="#基本规则" id="toc-基本规则">认识战场</a></li>
+<li><a href="#卡牌信息" id="toc-卡牌信息">怎样读懂卡牌</a>
+<ul>
+<li><a href="#费用" id="toc-费用">元素与费用</a></li>
 </ul></li>
-<li><a href="#开始一局游戏" id="toc-开始一局游戏">开始一局游戏</a></li>
-<li><a href="#详细规则与名词表" id="toc-详细规则与名词表">详细规则与名词表</a>
+<li><a href="#开始一局游戏" id="toc-开始一局游戏">开始一局游戏</a>
 <ul>
-<li><a href="#卡牌详解" id="toc-卡牌详解">卡牌详解</a>
-<ul>
-<li><a href="#英雄牌" id="toc-英雄牌">英雄牌</a></li>
-<li><a href="#生物牌" id="toc-生物牌">生物牌</a></li>
-<li><a href="#技能牌" id="toc-技能牌">技能牌</a></li>
-<li><a href="#道具牌" id="toc-道具牌">道具牌</a></li>
+<li><a href="#回合与费用" id="toc-回合与费用">每回合的顺序</a></li>
 </ul></li>
-<li><a href="#费用" id="toc-费用">费用</a></li>
-<li><a href="#战斗" id="toc-战斗">战斗</a>
+<li><a href="#卡牌详解" id="toc-卡牌详解">出牌与换牌</a>
 <ul>
-<li><a href="#法术战斗" id="toc-法术战斗">法术战斗</a></li>
-<li><a href="#咒术" id="toc-咒术">咒术</a></li>
-<li><a href="#单位攻击" id="toc-单位攻击">单位攻击</a></li>
+<li><a href="#生物牌" id="toc-生物牌">召唤与吞噬</a></li>
+<li><a href="#技能牌" id="toc-技能牌">学习与绑定</a></li>
+<li><a href="#道具牌" id="toc-道具牌">装备、卷轴与反制</a></li>
 </ul></li>
-<li><a href="#关键词" id="toc-关键词">关键词</a></li>
-<li><a href="#负面效果及标记" id="toc-负面效果及标记">负面效果及标记</a></li>
-<li><a href="#结算顺序问题" id="toc-结算顺序问题">结算顺序问题</a></li>
+<li><a href="#法力范围" id="toc-法力范围">前排与法力范围</a>
+<ul>
+<li><a href="#范围" id="toc-范围">选择范围与落点</a></li>
+</ul></li>
+<li><a href="#战斗" id="toc-战斗">战斗与响应</a>
+<ul>
+<li><a href="#法术战斗" id="toc-法术战斗">法术进攻和防御</a></li>
+<li><a href="#透支" id="toc-透支">对手回合如何付款</a></li>
+<li><a href="#响应" id="toc-响应">什么时候能响应</a></li>
+<li><a href="#单位攻击" id="toc-单位攻击">咒术与直接攻击</a></li>
+</ul></li>
+<li><a href="#结算顺序问题" id="toc-结算顺序问题">护盾、伤害与死亡</a></li>
+<li><a href="#关键词" id="toc-关键词">关键词速查</a>
+<ul>
+<li><a href="#负面效果及标记" id="toc-负面效果及标记">状态与标记</a></li>
 </ul></li>
 <li><a href="#卡组构筑" id="toc-卡组构筑">卡组构筑</a></li>
-<li><a href="#桌游模拟器游戏界面" id="toc-桌游模拟器游戏界面">桌游模拟器游戏界面</a>
-<ul>
-<li><a href="#生成卡组" id="toc-生成卡组">生成卡组</a></li>
+<li><a href="#开始游戏" id="toc-开始游戏">从哪里开始玩</a></li>
 </ul></li>
-<li><a href="#加入我们" id="toc-加入我们">加入我们</a></li>
 </ul></nav>
       </details>
       <a class="back-link" href="../">返回主页 ↗</a>
     </aside>
     <main id="content" tabindex="-1">
       <article class="prose" aria-label="游戏规则">
-<h1 id="游戏背景">游戏背景</h1>
-<p>混沌开辟之初，幻创魔法和嘈杂的意志将世界撕裂开来，轻者浮为幻之冰，沉者聚为影之渊，而在两者之间奇妙的平衡中诞生了世间万物。魔法与各式各样无形的意志、思想汇聚为了万物的精魂，而每个精魂中的法力却过于微弱，无法再改变世界。直至人类出现，原始的认知与崇拜塑造了原始的七神，火焰、水纹、地脉、大气、光辉、暗影、奥术，聚集的意志为神提供了法力，而神又将祂们的法力赐予祂们有形的使徒，巫师。直至终有一日人们发现这幻创之力本不来源于神，而是一个个平凡的灵魂。到那时，原本的秩序被打破，强权与欲望又会缔造怎样的规则。</p>
-<p>在这个世界里，你将成为一位强大的巫师，召唤你的随从和器物为你提供力量，学习并使用法术来击败敌对的巫师。</p>
-<h1 id="基本规则">基本规则</h1>
-<p>巫师牌是一个集换类对抗式卡牌游戏（TCG），玩法类似于游戏王、炉石、万智牌，但又有相当大的不同。双方玩家通过构筑自身的卡组和技能池，在游戏中召唤生物、装备道具来增长自己每回合获得的元素，再花费元素学习、使用法术击败对方玩家。当一方玩家的英雄牌生命值归零时另一方玩家获胜。</p>
-<h3 id="场地与卡组构成">场地与卡组构成</h3>
-<p>双方玩家各自有一个游戏区域，包括： 1. <strong>单位区</strong>：放置你的英雄牌和召唤的生物牌 2. <strong>技能区</strong>：放置你已经学习的技能（最多5个） 3. <strong>装备区</strong>：放置你装备的道具（同种道具最多有1个，最多5个） 4. <strong>主卡组</strong>：主卡组是你抽取卡牌资源的地方，由30张生物牌和道具牌组成 5. <strong>技能池</strong>：技能池存放了10张你可以学习的技能，学习时直接从技能池置于场上，无需抽取 6. <strong>弃牌堆</strong>：弃牌堆存放你弃置的卡牌、死亡的生物和使用过的道具 7. <strong>闲置区</strong>：存放一些衍生卡牌和特殊卡牌</p>
-<figure>
-<img src="resources/rules/image_1.png" alt="场地图片" />
-<figcaption aria-hidden="true">场地图片</figcaption>
-</figure>
-<p>在游戏过程中，在游戏开始和每个回合开始，你将从主卡组抽牌。从手牌中召唤其中的生物，使用其中的道具来获得7种元素的费用。花费元素从技能池中学习技能，不需要抽取。其中，单位区、技能区、装备区均有区域上限，一般情况下，你的场上最多有9个单位（包括你的英雄），5个技能，5个装备。</p>
-<p>单位区，技能区，装备区统称为战场</p>
-<h3 id="卡牌信息">卡牌信息</h3>
-<h3 id="卡牌构成">卡牌构成</h3>
-<p>卡牌种类分为英雄牌、生物牌、道具牌、技能牌。其中，英雄牌在游戏开始时置于生物区的中央，生物牌和道具牌组成主卡组，技能牌放置于技能池中。卡牌上通常包括以下信息：</p>
-<figure>
-<img src="resources/rules/image_2.jpg" alt="卡牌图片" />
-<figcaption aria-hidden="true">卡牌图片</figcaption>
+<h1 id="游戏背景">奥术纪元 · 对战规则</h1>
+<p>在奥术纪元，你是一名巫师。召唤伙伴、装备道具、学习技能，设法击败对面的人物。第一次玩，可以先<a href="#开始一局游戏">试走第一回合</a>。对局中遇到疑问，在上方输入卡牌名或关键词，按 Enter 跳到下一处。</p>
+<p>本文以 <strong>1 对 1</strong> 为例。人物生命降至 0 或以下时，该玩家落败。双方人物在同一批死亡检查中死亡，则为平局。遇到例外，以具体卡文为准，禁止优先于允许。</p>
+<p><span id="场地与卡组构成"></span></p>
+<h2 id="基本规则">认识战场</h2>
+<figure class="duel">
+<a href="resources/rules/duel.jpg" aria-label="打开完整对战截图"><img src="resources/rules/duel.jpg" width="1440" height="1000" alt="对手在上方，我方在下方。两个九宫格靠近中央分界线的一排彼此相对。"> <span style="left:17%;top:74%">1</span><span style="left:74%;top:60%">2</span><span style="left:74%;top:77%">3</span><span style="left:25%;top:95%">4</span><span style="left:10%;top:66%">5</span><span style="left:96%;top:74%">6</span></a>
+<figcaption>
+网页版对战实景 · 点击图片放大。上半场是对手，下半场是你。
+</figcaption>
 </figure>
 <ol type="1">
-<li><strong>属性</strong>：表示该卡牌的属性，属性包括如下7种： <img src="resources/rules/image_3.jpg" alt="卡牌图片" /> 其中，奥术元素较为特殊，可以当做任意其他元素使用，需要花费奥术元素的卡牌也可以使用任意元素来代替。</li>
-<li><strong>入场费用</strong>：表示召唤生物、装备或使用道具、学习法术所需要花费的元素</li>
-<li><strong>生命值</strong>：表示单位的生命值，降为0后死亡</li>
-<li><strong>负载</strong>：负载表示生物牌和装备牌每回合能给你提供的元素。通过将卡牌<strong>消耗</strong>来获得负载的元素，被消耗的卡牌会在回合结束<strong>重置</strong></li>
-<li><strong>攻击力</strong>：卡牌的攻击力表示当生物攻击或法术命中时造成的伤害，命令生物攻击或使用法术同样需要将其<strong>消耗</strong></li>
-<li><strong>描述文本</strong>：描述文本记述了卡牌的效果，部分卡牌下方还记述了相关的引言与秩事</li>
-<li><strong>使用费用</strong>：一些卡牌在使用时同样需要支付相应的元素费用。</li>
-<li><strong>威力</strong>：法术牌特有，涉及到法术进攻与防御问题。</li>
+<li><strong>单位区</strong>是 3 × 3 的九宫格。人物开局站在中央，伙伴放在其余空格。靠近双方分界线的一排最靠前。</li>
+<li><strong>技能区</strong>放已学习的技能。点开<strong>技能池</strong>就能查看待学的技能，不用等它们上手。</li>
+<li><strong>装备区</strong>放装备和背面朝上的反制道具。技能区、装备区各有 5 个基础槽位，卡牌效果可以扩充。</li>
+<li><strong>手牌</strong>在下方展开。主卡组放伙伴和道具。双方的弃牌堆公开，手牌默认只对自己可见。你可以查自己牌库剩余的种类和数量，看不到牌序。</li>
+<li><strong>人物面板</strong>显示生命、护盾、可用元素等信息。想知道现在付得起什么，先看这里。</li>
+<li><strong>右侧面板</strong>显示卡牌详情、当前选择和公开事件。对手行动时也可能轮到你响应。</li>
 </ol>
-<h3 id="回合与费用">回合与费用</h3>
-<p>游戏按照回合制依次进行，游戏开始时双方投掷骰子决定先攻顺序。开始游戏时双方从卡组抽4张牌，双方均有一次机会将全部卡牌洗回卡组重抽4张牌，这4张牌就是玩家的起始手牌。接下来每个回合分为如下步骤： * 回合开始：玩家从主卡组抽1张牌 * 出牌阶段：玩家的所有操作均在此阶段进行，包括召唤生物、装备或使用道具、消耗卡牌、使用卡牌效果、学习技能、使用技能等 * 回合结束：玩家弃牌直至手牌小于等于手牌上限，<strong>重置</strong>自己的卡牌，然后结算相应的标记</p>
-<p>所有的生物、装备、技能在入场之后默认为<strong>横置</strong>状态。</p>
-<h1 id="开始一局游戏">开始一局游戏</h1>
-<p>在介绍具体规则之前，我们使用一局简单的对战来举例，来展现游戏的各种机制</p>
-<h1 id="详细规则与名词表">详细规则与名词表</h1>
-<h2 id="卡牌详解">卡牌详解</h2>
-<p>巫师牌的卡牌分为四大类型：英雄，生物，技能以及道具。你可以通过卡面上的图标来区分他们。</p>
-<h3 id="英雄牌">英雄牌</h3>
-<p>英雄牌开局就以竖置状态出现在单位区中央，一般来说，他会拥有4负载以及6生命。一旦你的英雄生命降至0，你就输掉了本局游戏。</p>
-<p>为了平衡先后手，先手方的第一回合，人物负载暂时只有一半。</p>
-<h3 id="生物牌">生物牌</h3>
-<p>生物牌是为你提供元素的主要来源，同时，他们有着各种各样的效果。你不能直接替换生物牌。</p>
-<h3 id="技能牌">技能牌</h3>
-<p>技能牌是本游戏作战的核心。主要分为两类，<strong>法术</strong>和<strong>咒术</strong>。通俗得讲，法术可以被对手防御，而咒术往往不可以。在出牌阶段，你可以直接从技能池中挑选技能，支付入场费用来讲他们加入你的技能区。技能区最多有5张技能牌，如果你想继续学习新的技能，你需要替换竖置状态的老技能。</p>
-<p>具体的法术战斗机制将会马上更加详细地讲解。</p>
-<h3 id="道具牌">道具牌</h3>
-<p>道具牌是最复杂的一类。</p>
-<h4 id="装备">装备</h4>
-<p>装备是道具牌中的一类，你可以打出他们并将他们装备到装备区。你会发现有的装备会有更加特殊的限制描述，比如“装备-饰物”，而有的只是“装备”。对于有限制描述的装备，每一种装备你可以同时装备一种，如果没有这个描述则不受限制。</p>
-<p>你可以对装备进行替换，及直接打出另一张装备并将一张已经装备的竖置状态牌送去弃牌堆。</p>
-<h4 id="消耗品">消耗品</h4>
-<p>消耗品在打出并执行完效果后便会送去弃牌堆</p>
-<h4 id="法术卷轴咒术卷轴">法术卷轴/咒术卷轴</h4>
-<p>这是特殊的消耗品，你可以支付费用将他们打出，效果等同于你释放相应法术（可以用于法术强化）</p>
-<h4 id="符文">符文</h4>
-<p>符文在使用时并不会支付费用，而是可以在合适的时机掀开，支付相应费用并且发动。（如果在对手的回合发动，则需要透支相应的费用）</p>
-<h2 id="费用">费用</h2>
-<p>我们需要花费各种费用来使用卡牌。其中，奥术元素是一种不同的元素。</p>
-<p>当奥术元素出现在入场费用或是使用费用中时，这意味着你可以使用任意一种元素来使用它。一个简单的例子是，巫师学徒的入场费用为1奥术元素，你可以使用比如1点火焰元素来让他入场</p>
-<p>当奥术元素出现在负载时，当你获得该卡的负载时，你会获得一点奥术元素。奥术元素可以作为任意元素使用。比如，如果你现在有2点奥术元素，你可以打出活泼的炉火（入场费用为1火焰元素1奥术元素）</p>
-<h2 id="战斗">战斗</h2>
-<h3 id="法术战斗">法术战斗</h3>
-<p>使用法术进行战斗是游戏的核心。</p>
-<p><strong>进攻与防御</strong>：在你释放法术进攻时，在选定目标后，对手可以选择施放法术进行防御。如果防御方至少施放了一个法术并且法术威力大于等于进攻方的威力，则防御成功，进攻方法术视为未命中，不会造成伤害以及相应效果。</p>
-<p><strong>法术强化</strong>：一个优秀的巫师应该灵活运用自己所学的法术。你可以通过消耗多个别的法术来提高自己某个法术的威力。被强化的法术威力将会得到提升，数值等同于强化法术的威力（但是攻击不会提升）。一般情况下，强化法术的效果并不会被触发。</p>
-<p><strong>透支</strong>：你可能会想到，在对手的回合，我很可能并没有相应的费用，那该如何施放法术呢？你可以通过透支机制来获得这些费用。透支就时在进行防御或者反制时，将一些卡牌横置来获取相应的费用，但是：</p>
+<p>单位区、技能区、装备区合称<strong>战场</strong>。闲置区存放等待效果调用的牌。移出游戏的牌与弃牌分开存放。牌放在另一张牌下方时，不额外占用战场槽位。</p>
+<h2 id="卡牌信息">怎样读懂卡牌</h2>
+<section class="examples" aria-label="三张示例牌">
+<figure>
+<a href="resources/rules/1011001.webp"><img src="resources/rules/1011001.webp" alt="魔龙 奥瑞的伙伴牌"></a>
+<figcaption>
+伙伴 · 魔龙 奥瑞
+</figcaption>
+</figure>
+<figure>
+<a href="resources/rules/2221004.webp"><img src="resources/rules/2221004.webp" alt="玛涅斯之杖的装备牌"></a>
+<figcaption>
+装备 · 玛涅斯之杖
+</figcaption>
+</figure>
+<figure>
+<a href="resources/rules/3321011.webp"><img src="resources/rules/3321011.webp" alt="撕裂长空的法术牌"></a>
+<figcaption>
+技能 · 撕裂长空
+</figcaption>
+</figure>
+</section>
+<p><span id="卡牌构成"></span>先看左上角的属性和牌名，再看画面下方的费用与效果，最后看底边的数值。点击卡面可以看大图。</p>
 <ul>
-<li>这一行为并不是消耗，无法触发相应效果</li>
-<li>多余的元素不会保留，在完成反制或者防御后直接消失</li>
+<li><strong>伙伴</strong>与你的人物合称单位。魔龙奥瑞左下角是 5 生命、2 攻击力，右下角是它能提供的负载。它还绑定了技能「破灭魔光」。</li>
+<li><strong>道具</strong>包括装备和用完即弃的消耗品。玛涅斯之杖花 3 水入场，消耗后提供 1 水。它的光环让你的水纹法术增加 1 威力。</li>
+<li><strong>技能</strong>要分清两笔费用。撕裂长空花 7 气学习，之后每次施放花 4 气。它有 2 攻击力、7 威力。<strong>威力</strong>用来比较攻防，<strong>攻击力</strong>决定命中后的基础伤害。</li>
 </ul>
-<p>比如对手施放一个1攻击3威力的法术并且使用一个2攻击5威力的法术来进行强化，你需要至少8威力的法术才能抵挡这次1攻击的进攻。假设你施放一个1攻击6威力的法术并用一个1攻击2威力的法术强化，总计需要花费5点火焰元素。你可以透支英雄牌龙卷火（4火），并透支熔火战铠（3火）来施放法术进行防御。但是，多余的2点火焰元素并不会保留，而会直接消失。</p>
-<h3 id="咒术">咒术</h3>
-<p>咒术不可防御，他们没有威力，也没有攻击。一般情况下施放后直接触发效果。</p>
-<h3 id="单位攻击">单位攻击</h3>
-<p>有的单位拥有攻击力。当它们处于友方的前排时，可以<strong>消耗</strong>他们来攻击一个法术范围内的单位（即，一般情况下不能同时获取他们的负载并且让他们攻击）。这种攻击不可被防御。</p>
-<h2 id="关键词">关键词</h2>
-<p><strong>入场</strong>：在该卡牌进入战场时触发的效果。（如果可以触发效果，则必须触发）（不需要一定从手牌中打出，复活，召唤等效果一样可以触发入场）</p>
-<p><strong>检索</strong>：搜索你的卡组并抽取相应的牌，在完成后需要重新洗混卡组</p>
-<p><strong>冷却</strong>：拥有冷却标记的牌不可以被消耗或者<strong>替换</strong>。</p>
-<p><strong>遗言</strong>：在该卡牌离开战场，进入弃牌堆时触发的效果。（如果可以触发，则必须触发）</p>
-<p><strong>穿透</strong>：使用该卡牌攻击可以以任意单位或区域为目标。（无需考虑法术范围）</p>
-<p><strong>回合技X</strong>：每个回合，可以使用该效果X次。（你的每个回合结束时回复所有次数）</p>
-<p><strong>绝技</strong>：这张卡牌进入战场知道离开战场的时间内，可以发动一次的效果。</p>
-<p><strong>速攻</strong>：该卡牌以竖置状态进入战场。（可以立刻被消耗，使用…）</p>
-<p><strong>临时</strong>：临时的各种东西将会在你的回合结束时消失。</p>
-<p><strong>献祭</strong>：将本卡从战场上送入弃牌堆</p>
-<p><strong>引魔</strong>：本卡及所在区域在任何时刻视为处于敌方法术范围之内</p>
-<p><strong>祈咒</strong>：在玩家回合开始时执行的效果</p>
-<p><strong>精通X</strong>：每当该卡牌被消耗，叠加一层精通层数，精通层数达到X时执行特殊效果</p>
-<p><strong>吞噬</strong>：该卡牌进入战场时，必须将额外将友方战场上的卡牌送去弃牌堆。比如吞噬3生命，则需要总计至少三点生命的其他友方生物送气弃牌堆。吞噬3暗，则需要负载总计至少3暗属性元素的其他友方生物送去弃牌堆</p>
-<p><strong>前排</strong>：敌方单位区由前向后，第一个存在单位的排</p>
-<p><strong>命中</strong>：当你的攻击未被成功防御时（不一定需要造成伤害）</p>
-<p><strong>法术范围</strong>：即法术、咒术、单位攻击所能指定的目标范围，默认为所有友方单位和前排敌方单位。</p>
-<p><strong>范围</strong>：一些技能不以单位作为目标，而以区域作为目标。施放时需要指定目标区域，然后按照范围指定作用区域。指定的目标区域不应越过对手前排。如果技能命中，那么所有作用区域内的单位都受到伤害。比如：<strong>范围：溅射</strong>：指定主区域之后，该区域的前后左右以及主区域成为作用区域。<strong>范围：方阵</strong>：指定主区域之后，选择包含主区域的2x2的4个区域作为作用区域。</p>
-<p><strong>异能</strong>：异能被施放后在它的持续之间之内一直生效。比如你的持续时间为1的异能将在你的本回合结束时失效，你的持续时间为2的异能将在你的下个回合结束时失效（在对手的回合同样生效）</p>
-<p><strong>反制</strong>：某些卡只有在对手做出特定行为后才能发动</p>
-<p><strong>防御</strong>：本卡只能在法术防御时使用</p>
-<p><strong>衍生</strong>：有一些不在主要卡组以及技能卡组中的牌会与本卡产生关联</p>
-<p><strong>绑定</strong>：将某些其他卡附着在本卡上，附着的卡不占据区域或者空间，且将会随着被绑定卡牌的消失而消失</p>
-<h2 id="负面效果及标记">负面效果及标记</h2>
-<p>一般情况下，在回合结束的结算阶段，对于每种标记，移除其中的一层</p>
-<p><strong>点燃</strong>：结算阶段，移除一点点燃标记并受到1火焰伤害</p>
-<p><strong>冻结</strong>：拥有冻结标记的卡牌不能被重置</p>
-<p><strong>眩晕</strong>：拥有眩晕标记的卡牌不能由竖直进入横置</p>
-<p><strong>石化</strong>：拥有石化标记的卡牌效果视为空</p>
-<p><strong>虚弱</strong>：（作用于玩家而非卡牌）玩家法术威力下降等于虚弱层数的数值</p>
-<h2 id="结算顺序问题">结算顺序问题</h2>
-<p>首先任何结算都应当由最基本的结算（比如抽一张牌，一个生物死亡，一张卡牌入场）组成，不存在“同时发生”。比如一个范围法术一次可以击杀多个生物，那么这多个生物的死亡一定是有先后顺序的。是否需要区分其中的先后顺序在大部分情况下可能并不重要，但是在小部分情况下却有着影响。</p>
-<p>比如如下情况：在希里的回合，希里的破晓命中了巴特尔的水栖狸猫以及海豚伙伴，那么如果是水栖狸猫先死亡，那么巴特尔可以发动海豚伙伴的效果，为水栖狸猫抵挡致命伤害，从而保护水栖狸猫不死亡。但是如果是海豚伙伴先死亡，那么巴特尔无法这么做。</p>
-<p>我们的原则是：对于同时发生的事情，拥有该回合的玩家能够决定先后结算的顺序。在以上例子中，希里能够决定死亡的结算顺序，所以她大概率会选择先结算海豚伙伴的死亡，来让巴特尔无法发动海豚伙伴的效果。</p>
-<h1 id="卡组构筑">卡组构筑</h1>
-<p>使用<a href="https://yifeeeeei.github.io/ArcaneComposer/">ArcaneComposer</a> 进行卡组构筑</p>
-<p>卡组由1英雄牌+30张主要卡组牌+10张技能卡组牌+额外卡组构成。</p>
-<p>对于主要卡组：一种传奇级卡牌只能携带一张，同种普通卡牌最多携带两张</p>
-<p>对于技能卡组：同种技能最多携带一张</p>
-<p>额外卡组用于放置衍生牌。</p>
-<p>完成构筑后，你可以导出卡组代码并在tts内直接生成相应的卡组（关闭mod cachine，来保证生成的卡牌都是最新版）</p>
-<p>我们提供了一些预组卡组代码方便新人上手，你可以在ArcaneComposer进行查看和调整</p>
-<h1 id="桌游模拟器游戏界面">桌游模拟器游戏界面</h1>
-<p>请订阅我们的模组</p>
-<h2 id="生成卡组">生成卡组</h2>
-<p>在<a href="https://yifeeeeei.github.io/ArcaneComposer/">ArcaneComposer</a> 上完成构筑并且复制卡组代码后，在TTS中央的输入框输入卡组代码并且点击魔法喷泉就会生成相应的卡组</p>
-<p>将相应卡牌摆放好以后开始游戏</p>
-<p>右下角：抽牌按钮以及全部重置按钮，会同时清空所有元素</p>
-<p>左边的元素记录，左键增加，右键减少</p>
-<p>常用快捷键：G合并卡牌，Q,E旋转卡牌，F翻转卡牌，ALT/OPTION放大</p>
-<h1 id="加入我们">加入我们</h1>
+<h3 id="费用">元素与费用</h3>
+<div class="elements">
+<p>
+<img src="resources/rules/fire.png" alt="">火焰
+</p>
+<p>
+<img src="resources/rules/water.png" alt="">水纹
+</p>
+<p>
+<img src="resources/rules/air.png" alt="">大气
+</p>
+<p>
+<img src="resources/rules/earth.png" alt="">地脉
+</p>
+<p>
+<img src="resources/rules/light.png" alt="">光辉
+</p>
+<p>
+<img src="resources/rules/dark.png" alt="">暗影
+</p>
+<p>
+<img src="resources/rules/none.png" alt="">奥术
+</p>
+</div>
+<p><strong>负载</strong>是卡牌能够提供的元素，<strong>元素池</strong>是你现在可用的余额。消耗一张竖置的牌，将它横置，取得它的全部负载。元素在你自己的回合结束时清空。</p>
+<p><strong>奥术</strong>可以双向替代。费用中的 1 奥术可用任意 1 点元素支付，元素池里的 1 奥术也能当任意 1 点元素用。例如「活泼的炉火」需要 1 火和 1 奥术，可以用 1 火加 1 水，也能用 2 奥术。卡文写明严格限制时依卡文执行。支付方案不唯一时由你选，不能多付。</p>
+<h2 id="开始一局游戏">开始一局游戏</h2>
+<p><span id="英雄牌"></span>双方人物在各自中央竖置入场，先处理入场和游戏开始效果，随后随机决定先攻。双方默认各抽 4 张手牌，各有 1 次机会将<strong>整手</strong>洗回牌库重抽。人物可能改变这些数字，例如「渡鸦」睿文起手 5 张，可重抽 2 次。</p>
+<p>先手第一回合照常抽牌，但消耗人物时只能取得负载总量的一半，向上取整。若人物有 3 火 1 水，你可以拿 2 火，也可以拿 1 火 1 水。</p>
+<blockquote>
+<p><strong>试走第一回合</strong></p>
+<p>假设你是先手，人物有 4 火负载。抽完牌，消耗人物，得到 2 火。用这 2 火召唤「活泼的炉火」，把它放在人物前方的空格，入场抽 1 张牌。炉火横置入场，本回合不能再靠它取火。回合末重置后，对手施法时你就有机会透支它。</p>
+</blockquote>
+<h3 id="回合与费用">每回合的顺序</h3>
+<ol type="1">
+<li><strong>开始与抽牌</strong>。处理回合开始效果，抽 1 张。牌库为空时跳过抽牌，不受惩罚。</li>
+<li><strong>祈咒</strong>。抽牌步骤之后、出牌之前，结算自己的祈咒。即使没抽到牌也照常结算。</li>
+<li><strong>出牌</strong>。按需要安排消耗、召唤、使用道具、学习和使用技能、发动能力或直接攻击。</li>
+<li><strong>弃牌</strong>。弃至手牌上限，默认为 5 张。</li>
+<li><strong>重置</strong>。尝试将自己的横置牌转为竖置。</li>
+<li><strong>标记结算</strong>。结算标记，通常每种移除一层。</li>
+<li><strong>结束</strong>。处理回合结束效果和到期清理，刷新回合技次数，清空当前玩家的元素池，交给对方。</li>
+</ol>
+<p><strong>为什么冷却 1 会让我下回合也用不了？</strong> 重置在移除标记之前。重置时冷却还在，技能留在横置状态。稍后标记虽然消失，却不会补做一次重置。</p>
+<h2 id="卡牌详解">出牌与换牌</h2>
+<p>伙伴、装备、已学习的技能默认横置入场。带有<strong>速攻</strong>的牌竖置入场，可以立即按规则使用。竖置转为横置有多种原因，能得到什么取决于你选择的行动。</p>
+<table>
+<thead>
+<tr>
+<th>行动</th>
+<th>如何处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>消耗取元素</td>
+<td>横置，取得负载，处理消耗触发</td>
+</tr>
+<tr>
+<td>直接攻击</td>
+<td>横置并攻击，通常不能同时取得负载</td>
+</tr>
+<tr>
+<td>使用技能</td>
+<td>支付使用费用并横置，即使费用为 0</td>
+</tr>
+<tr>
+<td>透支</td>
+<td>横置来支付这一次费用，余量消失，不触发消耗</td>
+</tr>
+</tbody>
+</table>
+<h3 id="生物牌">召唤与吞噬</h3>
+<p>从手牌支付伙伴的入场费用，放到合法空格。没有空位时不能直接覆盖已有伙伴。</p>
+<p><strong>吞噬</strong>要在入场前完成。把符合条件的其他友方战场牌送进弃牌堆，它们腾出的格子可用于此次召唤。要求 3 暗负载时，可以组合伙伴、装备或已学习技能的暗负载。要求生命时算当前生命。若明确要求「1 个暗影伙伴」，就必须满足类型和数量。</p>
+<p>人物、盖放的反制牌和附属的绑定技能不能单独用作材料。免费召唤、复活或复制入场也要吞噬，除非卡文明确免除。</p>
+<h3 id="技能牌">学习与绑定</h3>
+<p>从技能池选牌并支付入场费用。技能区满时，可替换一张<strong>竖置且没有冷却</strong>的技能，旧技能返回技能池。</p>
+<p><strong>绑定技能</strong>由宿主提供，不用学习，也不占技能槽。若把已学的技能转为绑定技能，原槽位腾空，保留横竖状态、冷却和永久增益。宿主离场时，默认将绑定技能移出游戏。</p>
+<h3 id="道具牌">装备、卷轴与反制</h3>
+<ul>
+<li><span id="装备"></span><strong>装备</strong>按受限子类型检查数量，例如每种受限类型只能有一件。无此限制的装备只受槽位约束。装备区满时可以替换竖置装备，旧装备进入弃牌堆。</li>
+<li><span id="消耗品"></span><strong>消耗品</strong>通常结算完就进入弃牌堆。<span id="法术卷轴咒术卷轴"></span>法术卷轴可以从手牌打出，按对应法术参与进攻、防御或强化。</li>
+<li><span id="符文"></span><strong>反制类道具</strong>提前免费盖放，占用装备槽，也可被替换。满足触发条件时，你决定是否揭示并支付入场费用。对手回合可以透支。</li>
+</ul>
+<h2 id="法力范围">前排与法力范围</h2>
+<p>先从靠近对方的一排向后找。第一个有<strong>非隐蔽单位</strong>的整排就是前排。空排和只有隐蔽单位的排都跳过。</p>
+<p>你的法力范围包括己方九格、敌方前排，以及敌方前排之前的所有格子。敌方没有前排时，敌方九格都在范围内。具体能选谁，还要看卡文的敌我、类型和隐蔽限制。</p>
+<div class="maps">
+<figure>
+<div class="cells" aria-hidden="true">
+<span class="blank"></span><span class="hit">伴</span><span class="blank"></span><span class="blank"></span><span class="hit">人</span><span class="blank"></span><span class="blank"></span><span class="hit">隐</span><span class="blank"></span>
+</div>
+<figcaption>
+敌方站位
+</figcaption>
+</figure>
+<figure>
+<div class="cells" aria-hidden="true">
+<span class="blank"></span><span class="blank"></span><span class="blank"></span><span class="hit">✓</span><span class="hit">✓</span><span class="hit">✓</span><span class="hit">✓</span><span class="hit">✓</span><span class="hit">✓</span>
+</div>
+<figcaption>
+法力范围
+</figcaption>
+</figure>
+<figure>
+<div class="cells" aria-hidden="true">
+<span class="blank"></span><span class="blank"></span><span class="blank"></span><span class="blank"></span><span class="hit">人</span><span class="blank"></span><span class="blank"></span><span class="blank"></span><span class="blank"></span>
+</div>
+<figcaption>
+可单独指定
+</figcaption>
+</figure>
+</div>
+<p>图中你在下方。最近一排只有隐蔽伙伴，第二排有人物，最远一排有普通伙伴。因此第二排是前排。你可以在近两排的六格选范围落点，但普通单体攻击法术只能指定人物。</p>
+<ul>
+<li><strong>隐蔽</strong>阻止敌方单独指定，不阻止友方指定，也挡不住范围效果波及。</li>
+<li><strong>穿透</strong>允许无视法力范围。图中可指定后排普通伙伴，仍不能单独指定隐蔽伙伴。</li>
+<li><strong>引魔</strong>让单位和它所在的格子进入敌方法力范围，不改变前排，也不开放同排其他格子。隐蔽优先于引魔和穿透。</li>
+</ul>
+<h3 id="范围">选择范围与落点</h3>
+<p>范围法术在支付前选定落点和作用区域。落点可以是法力范围内的空格或隐蔽单位所在格。作用区域可以延伸到范围外，通常至少要覆盖一个单位。多目标单体法术仍须逐个检查目标。</p>
+<div class="maps">
+<figure>
+<div class="cells" aria-hidden="true">
+<span class="blank"></span><span class="hit">＋</span><span class="blank"></span><span class="hit">＋</span><span class="origin">◎</span><span class="hit">＋</span><span class="blank"></span><span class="hit">＋</span><span class="blank"></span>
+</div>
+<figcaption>
+溅射
+</figcaption>
+</figure>
+<figure>
+<div class="cells" aria-hidden="true">
+<span class="blank"></span><span class="blank"></span><span class="blank"></span><span class="hit">＋</span><span class="origin">◎</span><span class="blank"></span><span class="hit">＋</span><span class="hit">＋</span><span class="blank"></span>
+</div>
+<figcaption>
+方阵
+</figcaption>
+</figure>
+<figure>
+<div class="cells" aria-hidden="true">
+<span class="blank"></span><span class="hit">＋</span><span class="blank"></span><span class="blank"></span><span class="origin">◎</span><span class="blank"></span><span class="blank"></span><span class="hit">＋</span><span class="blank"></span>
+</div>
+<figcaption>
+纵列
+</figcaption>
+</figure>
+<figure>
+<div class="cells" aria-hidden="true">
+<span class="blank"></span><span class="blank"></span><span class="blank"></span><span class="hit">＋</span><span class="origin">◎</span><span class="hit">＋</span><span class="blank"></span><span class="blank"></span><span class="blank"></span>
+</div>
+<figcaption>
+横排
+</figcaption>
+</figure>
+</div>
+<p>◎ 是落点，＋ 是同时波及的格子。溅射覆盖上下左右，贴边时只算棋盘内的格子。方阵是包含落点的 2 × 2 区域，有多个方向时任选一个合法方阵。纵列和横排各覆盖一整列或一整排。</p>
+<p><strong>前排范围</strong>直接覆盖敌方前排，不另选落点，同排隐蔽单位也会被波及。敌方没有前排时无法用这个范围。<strong>全场</strong>覆盖卡文指定一方的全部九格。</p>
+<h2 id="战斗">战斗与响应</h2>
+<h3 id="法术战斗">法术进攻和防御</h3>
+<ol type="1">
+<li>进攻方选 <strong>1 张主攻</strong>，确定目标和范围，可追加任意张合法的强化法术。确认费用和额外代价，支付并横置所用技能。</li>
+<li>按触发条件处理反制和响应。防守方可以不防御，或选 <strong>1 张主防</strong>，再追加任意张合法强化，支付各张牌的费用。</li>
+<li>实际使用主防且防御总威力<strong>大于或等于</strong>进攻总威力时，防御成功，攻击法术未命中。否则只要法术没有被无效，仍有合法目标，就会命中。即使进攻威力为 0，也需要主防才能防住。</li>
+</ol>
+<div class="clash">
+<p>
+<strong>进攻</strong>主攻 3 威 ＋ 强化 5 威 <b>8 威</b>
+</p>
+<p>
+<strong>防御</strong>主防 6 威 ＋ 强化 2 威 <b>8 威</b>
+</p>
+</div>
+<p>这次平威，防守方成功挡下法术。假如防守方少用一张强化，只剩 6 威，主攻法术就会命中。主攻有 1 攻时，基础伤害是 1 点，不按双方威力差计算。</p>
+<p><strong>强化</strong>通常只加威力。强化牌自己的攻击力不相加，「使用此卡攻击时」或「使用此卡防御时」通常也不会触发。明确写有强化效果的按卡文执行。已学法术、绑定法术和法术卷轴共用主法术名额，同一张牌不能兼任主法术和强化。标有「仅防御」的牌只可主防或强化防御。</p>
+<h3 id="透支">对手回合如何付款</h3>
+<p>防御时不能临时普通消耗取元素。你可以从元素池支付，也可以<strong>透支</strong>符合条件的竖置牌，横置后将它们的负载用于本次付款。假设需要 5 火，透支提供 4 火和 3 火的两张牌，支付 5 火后剩余 2 火消失。透支不触发消耗效果。</p>
+<h3 id="响应">什么时候能响应</h3>
+<p>对手施法时，先看有没有可发动的响应牌，再决定是否用法术防御。有些响应来自伙伴。<strong>玉面雪狐</strong>的诱发绝技就是一个例子。</p>
+<blockquote>
+<p>对手使用攻击法术 → 你在「选择响应牌」中选雪狐并确认 → 选择移动位置，获得 2 水 → 对手重新选目标 → 若法术继续，回到防御窗口。</p>
+<p>等待对手重选时，你暂时不能操作。两只雪狐各有一次绝技机会，第一只用过后，另一只仍可在合法窗口发动。</p>
+</blockquote>
+<p><strong>反制</strong>按盖牌自己的触发条件询问。跳过当前一张只放弃该牌这一次机会，其他符合条件的牌仍可依次发动。明确放弃整个窗口后，才不能在同一窗口继续响应。</p>
+<h3 id="单位攻击">咒术与直接攻击</h3>
+<p><span id="咒术"></span><strong>咒术</strong>按卡文直接执行效果，通常不比较威力，不能用作法术强化或防御。指定目标时仍须检查法力范围。</p>
+<p><strong>直接攻击</strong>需要己方前排有攻击力的竖置单位。横置它，攻击可指定的敌方前排单位，不要求同列。直接攻击不能用法术防御，也不触发法术的「命中」效果。是否能反制取决于卡文。</p>
+<p><strong>装备攻击</strong>由有攻击力的竖置装备消耗自身发动，目标是敌方可指定的前排单位。攻击来源是装备本身，不限于武器。</p>
+<h2 id="结算顺序问题">护盾、伤害与死亡</h2>
+<p><strong>护盾</strong>由玩家持有，只吸收对方法术攻击力本身造成的伤害。直接攻击、额外效果伤害和支付生命都不会扣护盾。自己的标记结算阶段，护盾通常减少 1 点。</p>
+<blockquote>
+<p><strong>范围法术会扣几次护盾？</strong></p>
+<p>假设对面的「撕裂长空」以 2 攻命中一列三个单位。你有 2 点护盾，扣一次 2 点就能挡住整列的基础伤害。即使最终没有掉血，该法术仍然命中，另写的命中效果照常处理。</p>
+</blockquote>
+<p><strong>支付生命</strong>直接扣当前生命，可以导致死亡，不触发「受到伤害」。例如蔽天阵血沙要求支付 1 点负载或生命，若你选择让只剩 1 血的伙伴支付生命，它会死亡，护盾不能代付。</p>
+<p><strong>同时死亡与遗言</strong>。多个单位可以在同一批死亡检查中死亡。先判定人物是否死亡。对局结束时不再发动同批伙伴的遗言。若对局继续，伙伴进入弃牌堆后，再将同一时点的遗言和其他触发效果排队。</p>
+<p>同一时点有多个触发效果时，当前回合玩家安排双方效果的顺序。轮到可选效果时，由它的持有者决定是否发动。网页版 1 对 1 默认自动排序，可在「界面设置 → 同时触发的效果」改为手动。</p>
+<p><span id="详细规则与名词表"></span></p>
+<h2 id="关键词">关键词速查</h2>
+<ul>
+<li><strong>入场</strong>在牌进入战场时触发，复活和复制入场也算，转移控制权不算。</li>
+<li><strong>遗言</strong>在离场并进入弃牌堆时触发。回到手牌、技能被替换回技能池都不会触发。</li>
+<li><strong>献祭</strong>将符合要求的牌从战场送入弃牌堆，献祭单位视为死亡。</li>
+<li><strong>回合技 X</strong>在两次刷新之间最多用 X 次。自己的回合结束时刷新。</li>
+<li><strong>绝技</strong>在这张牌本次入场到离场期间最多发动一次。主动回合技和主动绝技通常在自己出牌阶段发动，诱发能力看触发条件。</li>
+<li><strong>消耗</strong>作为发动代价时，来源必须能由竖置变横置。已经横置的牌仍能发动不要求横置的回合技或绝技。</li>
+<li><strong>精通 X</strong>在这张牌被消耗时累计层数，达到指定层数执行效果。</li>
+<li><strong>检索</strong>从主卡组找符合条件的牌。<strong>翻取</strong>从顶依次查看，直到取够指定数量或找完整副牌。两者都算抽牌，完成后洗混主卡组。</li>
+<li><strong>临时</strong>对象通常在操控者回合结束时消失。<strong>异能</strong>按施放者自己的回合计算持续时间。</li>
+<li><strong>衍生</strong>牌由效果生成，不加入初始牌组。<strong>绑定</strong>牌依附宿主，不占额外槽位。</li>
+<li><strong>光环</strong>在持续生效期间影响符合条件的对象。没有特别限制时，同类光环可以叠加。</li>
+</ul>
+<h3 id="负面效果及标记">状态与标记</h3>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>对操作的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点燃</td>
+<td>结算时移除一层，受到 1 点火焰点燃伤害</td>
+</tr>
+<tr>
+<td>冻结</td>
+<td>无法重置</td>
+</tr>
+<tr>
+<td>冷却</td>
+<td>无法重置，也不能被替换</td>
+</tr>
+<tr>
+<td>眩晕</td>
+<td>无法从竖置变为横置，不能消耗或透支</td>
+</tr>
+<tr>
+<td>石化</td>
+<td>卡牌效果视为空</td>
+</tr>
+<tr>
+<td>虚弱</td>
+<td>作用于人物，该玩家法术威力降低相应层数</td>
+</tr>
+<tr>
+<td>隐蔽</td>
+<td>敌方通常无法单独指定，也不靠它确定前排</td>
+</tr>
+</tbody>
+</table>
+<h2 id="卡组构筑">卡组构筑</h2>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>数量</th>
+<th>携带限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人物</td>
+<td>1 张</td>
+<td>不占其他区域的传奇名额</td>
+</tr>
+<tr>
+<td>主卡组</td>
+<td>30 张</td>
+<td>伙伴和道具。相同卡号通常最多 2 张，传奇最多 1 张</td>
+</tr>
+<tr>
+<td>技能池</td>
+<td>10 张</td>
+<td>同一卡号最多 1 张，整个技能池最多 1 张传奇技能</td>
+</tr>
+</tbody>
+</table>
+<p><span id="生成卡组"></span>可在 <a href="https://yifeeeeei.github.io/ArcaneComposer/">ArcaneComposer</a> 查看卡牌、选择预组并调整卡组。导出卡组代码后，在游戏中导入使用。当前线上对战支持基础包与王权纷争。</p>
+<h2 id="开始游戏">从哪里开始玩</h2>
+<ul>
+<li><span id="加入我们"></span><strong>网页和桌面端</strong>。从<a href="../">奥术纪元主页</a>选择「开始游戏」，或打开已安装的客户端。第一次玩推荐先进入「新手教程」，通过四堂实战课熟悉操作，再尝试单人练习或双人对战。</li>
+<li><span id="桌游模拟器游戏界面"></span><strong>桌游模拟器（TTS）</strong>。订阅模组后，在桌面中央输入 ArcaneComposer 导出的卡组代码，点击魔法喷泉生成卡组。摆好卡牌后手动记录元素和横置状态。常用快捷键有 G 合并、Q / E 旋转、F 翻面、Alt / Option 放大。</li>
+</ul>
       </article>
       <nav class="end-nav" aria-label="篇末导航"><a href="../">返回主页 ↗</a><a href="#content">回到篇首 ↑</a></nav>
     </main>
