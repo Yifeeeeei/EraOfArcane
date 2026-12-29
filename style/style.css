@@ -8,12 +8,27 @@ body::before {
 }
 .home { position: relative; min-height: 560px; height: 100svh; isolation: isolate; }
 .home::before { content: ""; position: absolute; inset: 28px; border: 1px solid #c9ab7038; pointer-events: none; }
+.language { position: absolute; top: 28px; right: 28px; display: grid; place-items: center; min-width: 104px; min-height: 44px; padding: 6px 16px; background: #11191ba8; border: 1px solid var(--line); font-size: 14px; letter-spacing: .08em; }
+.language:lang(en) { font-family: Cinzel, serif; }
+.language:hover, .language:focus-visible { background: #11191bdb; border-color: var(--gold); }
 .home-title { position: absolute; top: 44%; left: 50%; width: calc(100% - 64px); transform: translate(-50%, -50%); text-align: center; text-shadow: 0 3px 32px #000c; }
 .home-title h1 { margin: 0 0 18px; padding-left: .16em; font-size: clamp(48px, 8vw, 108px); font-weight: 500; letter-spacing: .16em; line-height: 1.4; color: #eee6d6; }
 .home-title p { display: flex; align-items: center; justify-content: center; gap: 24px; margin: 0; font: clamp(12px, 1.5vw, 18px) Cinzel, serif; letter-spacing: .22em; color: var(--bright); }
 .home-title p::before, .home-title p::after { content: ""; width: clamp(28px, 7vw, 100px); height: 1px; background: var(--line); }
+.home-title:lang(en) h1 { padding-left: .065em; font: 500 clamp(28px, 8.5vw, 112px)/1.2 Cinzel, serif; letter-spacing: .065em; }
+.home-title h1 span { font-size: .62em; vertical-align: .15em; }
+.title-ornament { display: flex; justify-content: center; align-items: center; gap: 16px; color: var(--gold); }
+.title-ornament::before, .title-ornament::after { content: ""; width: min(18vw, 148px); height: 1px; background: linear-gradient(90deg, transparent, currentColor); }
+.title-ornament::after { transform: rotate(180deg); }
+.title-ornament i { width: 10px; height: 10px; transform: rotate(45deg); border: 1px solid currentColor; padding: 2px; background: content-box var(--bright); }
 .home-menu { position: absolute; bottom: 64px; left: 50%; transform: translateX(-50%); display: flex; align-items: end; justify-content: center; gap: 24px; width: max-content; max-width: calc(100% - 96px); }
 .menu-link, .tools-menu summary { display: block; min-width: 140px; padding: 12px 24px; border: 1px solid #c9ab705c; background: #11191b66; color: var(--text); text-align: center; font-size: 16px; letter-spacing: .12em; cursor: pointer; backdrop-filter: blur(8px); }
+.home-menu:lang(en) { font-family: Cinzel, serif; }
+.home-menu:lang(en) :is(.menu-link, summary) { letter-spacing: .04em; }
+@media (min-width: 761px) {
+  .home-menu:lang(en) { display: grid; width: min(760px, calc(100% - 96px)); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-menu:lang(en) :is(.menu-link, summary) { padding-inline: 8px; font-size: clamp(14px, 1.7vw, 16px); }
+}
 .menu-link:hover, .tools-menu summary:hover, .tools-menu[open] summary { color: var(--bright); border-color: var(--gold); background: #c9ab701c; }
 .tools-menu { position: relative; }
 .tools-menu summary { list-style: none; }
@@ -30,11 +45,23 @@ dialog img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) {
   .home { min-height: 480px; }
   .home::before { inset: 16px; }
+  .language { top: 16px; right: 16px; min-width: 92px; font-size: 13px; }
   .home-title { top: 40%; }
   .home-title h1 { font-size: clamp(38px, 10vw, 70px); }
   .home-title p { gap: 16px; font-size: 11px; }
   .home-menu { bottom: 40px; width: min(400px, calc(100% - 64px)); max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .menu-link, .tools-menu summary { min-width: 0; width: 100%; padding: 11px 8px; font-size: 14px; }
-  .tools-links { left: auto; right: 0; transform: none; max-height: 55svh; overflow-y: auto; }
+  .home-menu:lang(en) :is(.menu-link, summary) { font-size: clamp(12px, 3.5vw, 14px); }
+  .tools-menu { position: static; }
+  .tools-links { left: 0; transform: none; width: 100%; max-height: 55svh; overflow-y: auto; }
   .no-script { flex-wrap: wrap; gap: 8px 16px; }
+}
+@media (orientation: landscape) and (max-height: 559px) {
+  .home { min-height: 320px; }
+  .home::before { inset: 16px; }
+  .language { top: 16px; right: 16px; }
+  .home-title { top: 38%; }
+  .home-title h1, .home-title:lang(en) h1 { font-size: min(8.5vw, 14svh); margin-bottom: 8px; }
+  .home-menu { bottom: 28px; }
+  .tools-links { max-height: calc(100svh - 168px); overflow-y: auto; }
 }

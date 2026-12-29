@@ -10,12 +10,12 @@
 python3 -m http.server 8080
 ```
 
-打开 `http://localhost:8080/`。无需安装前端依赖。
+打开 `http://localhost:8080/` 查看中文主页，`http://localhost:8080/en/` 查看英文主页。无需安装前端依赖。
 
 ## 主页与统一样式
 
-- `index.html`：主页布局。
-- `script/config.js`：主页主菜单与工具链接。
+- [中文主页](index.html) 和 [英文主页](en/index.html) 通过右上角的语言链接互相切换。两版均链接到同一游戏、设定集和手册。
+- `script/config.js` 共用菜单链接，`name` 和 `en` 分别为中文和英文名称。站内路径相对仓库根目录填写。
 - `script/main.js`：随机元素背景、主菜单与社群弹窗。
 - `style/arcane.css`：主页、设定集、正文共用的字体、色彩、徽章页眉与基础样式。
 - `style/style.css`：主页布局。

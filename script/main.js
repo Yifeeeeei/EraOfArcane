@@ -1,16 +1,20 @@
 const community = document.getElementById("community");
 const menu = document.getElementById("base-menu");
+// 两个首页共用站点根目录下的素材和手册，兼容 GitHub Pages 项目路径。
+const homeRoot = new URL("../", document.currentScript.src);
+const english = document.documentElement.lang === "en";
+const label = entry => english && entry.en ? entry.en : entry.name;
 
 // 保留原主页每次打开时随机呈现的元素背景。
 const backgrounds = ["none", "air", "dark", "light", "fire", "earth", "water"];
 const background = backgrounds[Math.floor(Math.random() * backgrounds.length)];
-document.body.style.setProperty("--home-art", `url("${new URL(`images/${background}.webp`, location.href).href}")`);
+document.body.style.setProperty("--home-art", `url("${new URL(`images/${background}.webp`, homeRoot).href}")`);
 
 function makeLink(entry) {
     const link = document.createElement("a");
-    link.href = entry.href;
-    link.textContent = entry.name;
-    if (new URL(entry.href, location.href).origin !== location.origin) {
+    link.href = new URL(entry.href, homeRoot).href;
+    link.textContent = label(entry);
+    if (link.origin !== location.origin) {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
     }
@@ -22,7 +26,7 @@ for (const entry of configs) {
         const details = document.createElement("details");
         details.className = "tools-menu";
         const summary = document.createElement("summary");
-        summary.textContent = entry.name;
+        summary.textContent = label(entry);
         const links = document.createElement("div");
         links.className = "tools-links";
         links.append(...entry.links.map(makeLink));
@@ -31,7 +35,7 @@ for (const entry of configs) {
     } else {
         const element = entry.href ? makeLink(entry) : document.createElement(entry.action === "play" ? "a" : "button");
         element.className = "menu-link";
-        element.textContent = entry.name;
+        element.textContent = label(entry);
         if (entry.action === "play") bindGameLink(element);
         if (entry.action === "community") {
             element.type = "button";
