@@ -5,9 +5,31 @@ const homeRoot = new URL("../", document.currentScript.src);
 const english = document.documentElement.lang === "en";
 const label = entry => english && entry.en ? entry.en : entry.name;
 
-// 保留原主页每次打开时随机呈现的元素背景。
+// 仅在手动切换语言时传递背景，普通访问仍随机选图。
 const backgrounds = ["none", "air", "dark", "light", "fire", "earth", "water"];
-const background = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+const current = new URL(location.href);
+const previousArt = current.searchParams.get("homeArt");
+const preferenceKey = "eraofarcane.home-language";
+let preferredLanguage;
+try { preferredLanguage = localStorage.getItem(preferenceKey); } catch {}
+
+if (backgrounds.includes(previousArt)) {
+    current.searchParams.delete("homeArt");
+    history.replaceState(history.state, "", current);
+    try { localStorage.setItem(preferenceKey, document.documentElement.lang); } catch {}
+} else if (!english && preferredLanguage === "en") {
+    location.replace(new URL("en/" + current.search + current.hash, homeRoot));
+}
+
+const background = backgrounds.includes(previousArt)
+    ? previousArt : backgrounds[Math.floor(Math.random() * backgrounds.length)];
+document.querySelector(".language a").addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const destination = new URL(event.currentTarget.href);
+    destination.searchParams.set("homeArt", background);
+    location.assign(destination);
+});
 document.body.style.setProperty("--home-art", `url("${new URL(`images/${background}.webp`, homeRoot).href}")`);
 
 function makeLink(entry) {

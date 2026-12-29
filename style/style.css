@@ -4,13 +4,39 @@ body { background: var(--void); }
 body::before {
   background: linear-gradient(180deg, #0d10123d, #0d10124d 45%, #0d1012e6),
     linear-gradient(90deg, #0d10124d, transparent 50%, #0d10124d),
-    var(--home-art, url("../world/assets/royal-hall.png")) center / cover;
+    var(--home-art, none) center / cover;
 }
 .home { position: relative; min-height: 560px; height: 100svh; isolation: isolate; }
 .home::before { content: ""; position: absolute; inset: 28px; border: 1px solid #c9ab7038; pointer-events: none; }
-.language { position: absolute; top: 28px; right: 28px; display: grid; place-items: center; min-width: 104px; min-height: 44px; padding: 6px 16px; background: #11191ba8; border: 1px solid var(--line); font-size: 14px; letter-spacing: .08em; }
-.language:lang(en) { font-family: Cinzel, serif; }
-.language:hover, .language:focus-visible { background: #11191bdb; border-color: var(--gold); }
+.language {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  padding-inline: 5px;
+  font-size: 14px;
+  letter-spacing: .06em;
+  background: linear-gradient(225deg, #090f12aa, transparent);
+  text-shadow: 0 1px 5px #000, 0 1px 12px #000;
+}
+.language > * { display: grid; place-items: center; min-height: 44px; padding-inline: 12px; }
+.language > :lang(en) { font-family: Cinzel, serif; }
+.language > :last-child { position: relative; }
+.language > :last-child::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 1em;
+  border-left: 1px solid #c9ab7080;
+}
+.language span { color: var(--bright); }
+.language a { color: #d2d0ca; }
+.language a:is(:hover, :focus-visible) {
+  color: var(--bright);
+  text-decoration: underline var(--gold);
+  text-underline-offset: .4em;
+}
 .home-title { position: absolute; top: 44%; left: 50%; width: calc(100% - 64px); transform: translate(-50%, -50%); text-align: center; text-shadow: 0 3px 32px #000c; }
 .home-title h1 { margin: 0 0 18px; padding-left: .16em; font-size: clamp(48px, 8vw, 108px); font-weight: 500; letter-spacing: .16em; line-height: 1.4; color: #eee6d6; }
 .home-title p { display: flex; align-items: center; justify-content: center; gap: 24px; margin: 0; font: clamp(12px, 1.5vw, 18px) Cinzel, serif; letter-spacing: .22em; color: var(--bright); }
@@ -45,7 +71,7 @@ dialog img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) {
   .home { min-height: 480px; }
   .home::before { inset: 16px; }
-  .language { top: 16px; right: 16px; min-width: 92px; font-size: 13px; }
+  .language { top: 16px; right: 16px; font-size: 13px; }
   .home-title { top: 40%; }
   .home-title h1 { font-size: clamp(38px, 10vw, 70px); }
   .home-title p { gap: 16px; font-size: 11px; }
