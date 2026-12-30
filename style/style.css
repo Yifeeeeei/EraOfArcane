@@ -17,7 +17,6 @@ body::before {
   padding-inline: 5px;
   font-size: 14px;
   letter-spacing: .06em;
-  background: linear-gradient(225deg, #090f12aa, transparent);
   text-shadow: 0 1px 5px #000, 0 1px 12px #000;
 }
 .language > * { display: grid; place-items: center; min-height: 44px; padding-inline: 12px; }
